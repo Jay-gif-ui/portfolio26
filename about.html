@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Fonts (same as home) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap"
+    rel="stylesheet">
+
+  <title>Jayesh — About</title>
+
+  <style>
+    :root {
+      --accent: #4019ff;
+      --text: #0b0b0b;
+      --muted: #666;
+      --card: #f7f7fb;
+      --black: #000000;
+      --gap: 28px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: #232323;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      background: rgb(231 231 231);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .site-header.is-hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      color: #232323;
+      font-family: "Sacramento", cursive;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #141414;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: #111;
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .hamburger span::before {
+      position: absolute;
+      top: -6px;
+    }
+
+    .hamburger span::after {
+      position: absolute;
+      top: 6px;
+    }
+
+    .hamburger.show {
+      display: flex;
+    }
+
+    /* Right side slide-in menu */
+    .overlay-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 260px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.93);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 140;
+    }
+
+    .overlay-nav::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay-nav.open {
+      transform: translateX(0);
+    }
+
+    .overlay-nav.open::before {
+      opacity: 1;
+    }
+
+    .overlay-nav__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+      padding: 24px;
+    }
+
+    .overlay-link {
+      font-family: "Montserrat", sans-serif;
+      font-size: 18px;
+      color: #f5f5f5;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .overlay-link:hover {
+      color: rgb(212, 245, 52);
+    }
+
+    /* ABOUT PAGE MAIN LAYOUT */
+    .about-hero {
+      background: rgb(231, 231, 231);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 16px 40px;
+      /* top padding for header */
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-photo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-photo-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .about-photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text h1 {
+      font-size: 40px;
+      margin: 0 0 12px;
+      color: #232323;
+    }
+
+    .about-text h2 {
+      font-size: 22px;
+      margin: 0 0 18px;
+      color: #232323;
+      font-weight: 400;
+    }
+
+    .about-text p {
+      font-family: "Instrument Sans", "Instrument Sans Placeholder", sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      line-height: 1.5em;
+      color: rgb(51, 51, 51);
+      margin: 0 0 10px;
+    }
+
+    footer {
+      padding: 24px 16px 32px;
+      background: rgb(231 231 231);
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    footer a {
+      color: #111;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-photo-circle {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hamburger -->
+  <button class="hamburger" aria-label="menu" title="menu">
+    <span></span>
+  </button>
+
+  <!-- Header: same structure, but links go to pages/anchors -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" style="color:#0d0d0d;">Jjayeshhh</div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="Jayesh Shukla25-11.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+  </header>
+
+  <!-- Right side slide-in nav -->
+  <div class="overlay-nav" id="overlayNav">
+    <nav class="overlay-nav__content">
+      <a href="index.html#step-1" class="overlay-link">Work</a>
+      <a href="about.html" class="overlay-link">About</a>
+      <a href="Jayesh Shukla25-11.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <!-- <a href="index.html#step-5" class="overlay-link"></a> -->
+    </nav>
+  </div>
+
+  <!-- ABOUT MAIN SECTION -->
+  <section class="about-hero">
+    <div class="about-inner">
+      <!-- Left: circle image -->
+      <div class="about-photo">
+        <div class="about-photo-circle">
+          <img src="mb6052lv.png" alt="Jayesh portrait">
+        </div>
+      </div>
+
+      <!-- Right: text about you -->
+      <div class="about-text">
+        <h1>About Jayesh</h1>
+        <h2>UI/UX Designer & Basic Frontend Developer</h2>
+        <p>
+          Hi, I’m Jayesh Shukla, a passionate UI/UX Designer with a strong understanding of basic frontend development
+          using HTML and CSS. I specialize in converting UI/UX designs into responsive, well-structured web layouts
+          while maintaining visual accuracy and usability.
+        </p>
+        <p>
+          I am currently pursuing my Bachelor’s degree in Computer Science & Engineering, after completing a diploma in
+          the same field. My interest lies in designing user-friendly interfaces and bringing them to life using clean
+          HTML and CSS.
+        </p>
+        <p>
+          I have worked on projects involving UI design, wireframing, responsive layouts, and design-to-code
+          implementation. I focus on translating designs into real webpages that are visually consistent, accessible,
+          and work smoothly across different screen sizes.
+        </p>
+        <p>
+          My design approach balances aesthetics with clarity, ensuring users can easily understand and interact with
+          the interface. I continuously improve my skills in UI/UX design principles and frontend basics, while learning
+          how design decisions affect user experience.
+        </p>
+        <p>
+          My goal is to grow as a UI/UX Designer who can effectively convert designs into basic frontend code, creating
+          intuitive and visually pleasing digital experiences.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER same vibe -->
+  <footer>
+    <h3 style="margin:0">Let’s build something nice.</h3>
+    <p style="margin:0;">Email: <a href="mailto:you@example.com">you@example.com</a></p>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const hamburgerBtn = document.querySelector('.hamburger');
+    const overlayNav = document.getElementById('overlayNav');
+
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (scrollY > 80) {
+            header.classList.add('is-hidden');
+            hamburgerBtn.classList.add('show');
+          } else {
+            header.classList.remove('is-hidden');
+            hamburgerBtn.classList.remove('show');
+            overlayNav.classList.remove('open');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    hamburgerBtn.addEventListener('click', () => {
+      overlayNav.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.overlay-link').forEach(link => {
+      link.addEventListener('click', () => {
+        overlayNav.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+
+</html>

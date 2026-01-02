@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinemitra – Case Study | Jayesh</title>
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --accent: #4019ff;
+      --text: #0b0b0b;
+      --muted: #666;
+      --bg: #e7e7e7; /* light background like project 1 */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #232323;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 72px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      background: rgb(231, 231, 231);
+      color: #141414;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-family: "Sacramento", cursive;
+      color: #0d0d0d;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: #fff;
+    }
+
+    .back-btn i {
+      font-size: 16px;
+      color: #141414;
+    }
+
+    /* PAGE LAYOUT */
+    .project-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+      color: #232323;
+    }
+
+    .hero {
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .small-text {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .project-title {
+      font-size: 40px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #232323;
+    }
+
+    /* Banner */
+    .project-banner {
+      margin: 32px 0 24px;
+      text-align: center;
+    }
+
+    .project-banner img {
+      width: 100%;
+      max-width: 820px;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 18px;
+      object-fit: contain;
+    }
+
+    /* Meta info – simple, no boxes */
+    .project-info {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .project-info h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .project-info p {
+      margin: 0;
+      font-size: 15px;
+      color: #666666;
+    }
+
+    /* Two-column sections */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+    }
+
+    .section-block.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .section-block .text h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .section-block .text p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #666666;
+    }
+
+    .section-block .image img {
+      width: 100%;
+      max-width: 820px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 16px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .section-block .image:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Project background / story section */
+    .story-section {
+      margin: 40px 0 48px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .story-media {
+      position: relative;
+      height: 420px;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .story-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 28px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .story-content {
+      max-width: 640px;
+      text-align: left;
+    }
+
+    .story-content h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .story-content p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #f0f0f0;
+    }
+
+    /* High-Fidelity section */
+    .fullshot-section {
+      margin-top: 56px;
+      text-align: left;
+    }
+
+    .fullshot-section h1 {
+      margin: 0 0 16px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .fullshot-wrapper {
+      width: 80%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .fullshot-wrapper img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      object-fit: contain;
+    }
+
+    /* Footer */
+    .footer-section {
+      background: rgb(231, 231, 231);
+      padding: 32px 16px;
+      margin-top: 56px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-inner h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #141414;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: #141414;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    .figma-link {
+  color: blue;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.figma-link:hover {
+  text-decoration: underline;
+}
+
+
+    @media (max-width: 900px) {
+      .project-title {
+        font-size: 32px;
+      }
+
+      .project-info {
+        grid-template-columns: 1fr;
+      }
+
+      .section-block,
+      .section-block.reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="logo">Jjayeshhh</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="project-wrapper">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="small-text">UI/UX PROJECT</p>
+      <h1 class="project-title">UI/UX PROJECT
+PickupGo – Smart Waste Management App
+</h1>
+    </section>
+
+    <!-- Banner -->
+    <section class="project-banner">
+      <img
+        src="Black Clover proves yet again that Yuno is far ahead of Asta in techniques (8).png"
+        alt="Cinemitra banner"
+      />
+    </section>
+
+    <!-- Meta info -->
+    <section class="project-info">
+      <div>
+        <h3>Team</h3>
+        <p>Solo (Individual Project)</p>
+      </div>
+      <div>
+        <h3>Role</h3>
+        <p>UI/UX Designer</p>
+      </div>
+     <div>
+        <h3>Duration</h3>
+        <p>2 Weeks</p>
+      </div>
+      <div>
+  <h3>Figma</h3>
+  <p>
+    <a 
+      href="https://www.figma.com/design/b0C81jJ1lHBBNHFtgV0HHI/Untitled?node-id=0-1&t=WfN3rtg9waT9tv6e-1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="figma-link"
+    >
+      View Design
+    </a>
+  </p>
+</div>
+    </section>
+
+    <!-- Project background section -->
+    <section class="story-section">
+      <div class="story-media">
+        <!-- yahan apni background image ka URL daal -->
+        <img
+          src="Greener Home_ Recycle Household Items Creatively.jpg"
+          alt="Cinemitra background visual"
+        />
+        <div class="story-overlay">
+          <div class="story-content">
+            <h2>Project background</h2>
+            <p>
+              PickupGo is a waste management concept designed to simplify the
+process of garbage pickup booking. The app allows users to schedule
+waste collection from their homes, track the pickup vehicle, and
+contribute towards a cleaner and more sustainable environment with
+minimal effort.
+
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections -->
+    <section class="section-block">
+      <div class="text">
+        <h2>Home Screen</h2>
+        <p>
+          Home Screen
+The PickupGo home screen is designed to help users quickly book waste
+pickup services, view active requests, and access essential features
+with clarity and ease.
+
+        </p>
+      </div>
+      <div class="image">
+        <img src="Screenshot (55).png" alt="Home screen" />
+      </div>
+    </section>
+
+    <section class="section-block reverse">
+      <div class="image">
+        <img src="Screenshot (40).png" alt="Sign-in screen" />
+      </div>
+      <div class="text">
+        <h2>Sign‑in Interface</h2>
+        <p>
+          A simple and user‑friendly sign‑in screen that lets users log in
+          quickly and get back to watching without friction.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="text">
+        <h2> User Sign-in</h2>
+        <p>
+        
+A clean and simple sign-in interface that enables users to securely
+log in and manage their waste pickup bookings without confusion.
+
+        </p>
+      </div>
+      <div class="image">
+        <img src="Screenshot (43).png" alt="Menu and search" />
+      </div>
+    </section>
+
+    <section class="section-block reverse">
+      <div class="image">
+        <img src="Screenshot (47).png" alt="Sign-in screen" />
+      </div>
+      <div class="text">
+        <h2>Pickup Request</h2>
+        <p>
+          Pickup Request
+This screen allows users to select waste type, pickup time, and
+location, making the booking process fast and intuitive.
+
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="text">
+        <h2> Pickup Status & Tracking</h2>
+        <p>
+         Pickup Status & Tracking
+Users can track the assigned garbage vehicle in real time and stay
+updated on the pickup status for better transparency.
+
+        </p>
+      </div>
+      <div class="image">
+        <img src="Screenshot (49).png" alt="Menu and search" />
+      </div>
+    </section>
+
+    <section class="section-block reverse">
+      <div class="image">
+        <img src="Screenshot (51).png" alt="Sign-in screen" />
+      </div>
+      <div class="text">
+        <h2> Pickup Confirmation</h2>
+        <p>
+        
+A confirmation screen that reassures users once the pickup request
+is successfully placed, reducing uncertainty and errors.
+
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="text">
+        <h2>Chat with pickupGo</h2>
+        <p>
+        You can chat directly with the pickup pickupGo for updates related
+to your waste collection.
+
+        </p>
+      </div>
+      <div class="image">
+        <img src="Screenshot (56).png" alt="Menu and search" />
+      </div>
+    </section>
+
+     <section class="section-block reverse">
+      <div class="image">
+        <img src="Screenshot (57).png" alt="Sign-in screen" />
+      </div>
+      <div class="text">
+        <h2>Track Pickup Vehicle
+</h2>
+        <p>
+         Your waste pickup vehicle is on the way.
+Track the live location of the truck in real time.
+
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="text">
+        <h2>Responsive Hamburger Menu &amp; Search</h2>
+        <p>
+       Keep your profile details up to date to receive timely pickup
+notifications and service updates.
+
+        </p>
+      </div>
+      <div class="image">
+        <img src="Screenshot (58).png" alt="Menu and search" />
+      </div>
+    </section>
+
+    <!-- High-Fidelity section -->
+    <section class="fullshot-section">
+      <h1>High-Fidelity</h1>
+      <div class="fullshot-wrapper">
+        <img src="new.1png.png" alt="Cinemitra full layout" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <section class="footer-section">
+    <div class="footer-inner">
+      <h3>Let’s build something nice.</h3>
+      <p>
+        Email:
+        <a href="mailto:shuklajayesh201@gmail.com">shuklajayesh201@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    document
+      .querySelector(".back-btn")
+      .addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = "index.html";
+      });
+  </script> 
+</body>
+</html>

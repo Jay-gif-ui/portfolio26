@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Fonts -->
+   <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Sacramento&display=swap" rel="stylesheet">
+
+  <title>Jayesh — Portfolio (Minimal)</title>
+
+  <style>
+    :root {
+      --accent: #4019ff;
+      --text: #0b0b0b;
+      --muted: #666;
+      --card: #f7f7fb;
+      --black: #000000;
+      --gap: 28px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* SCROLL CONTAINER = BODY */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow-y: auto;
+      color: var(--text);
+      background: #232323;
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    /* HAR SECTION SNAP HOGA */
+    section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      background: rgb(231 231 231);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Header hidden state */
+    .site-header.is-hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      color: #232323;
+      font-family: "Sacramento", cursive;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #141414;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .nav-links a:hover {
+      color: rgb(212 245 52);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-left {
+      position: fixed;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 55;
+    }
+
+    .social-left a {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--black);
+      border: 1px solid transparent;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: #000;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      z-index: 1;
+      background: #232323;
+    }
+
+    .video-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      clip-path: ellipse(75% 55% at 50% 100%);
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero h3 {
+      font-size: 35px;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .hero h1 {
+      font-size: 75px;
+      margin: 0 0 8px;
+      letter-spacing: 0.2px;
+      font-weight: 500;
+    }
+
+    .center-box {
+      max-width: 820px;
+      padding: 36px;
+      position: absolute;
+      color: #141414;
+      font-family: Montserrat;
+    }
+
+    .section-light {
+      background: rgb(231, 231, 231);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px;
+    }
+
+    .about-cta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center; /* button center */
+    }
+
+    .round-btn {
+      width: 120px;
+      height: 56px;
+      border-radius: 999px;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 600;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .round-btn .arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #000;
+    }
+
+    .round-btn:hover {
+      background: rgb(212 245 52);
+      color: #fff;
+    }
+
+    .round-btn:hover .arrow {
+      background: #fff;
+      color: #000;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .marquee {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 80px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 8px 0;
+      animation: marquee 20s linear infinite;
+      color: #141414;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .step2-text {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      color: #fff;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      padding: 36px;
+    }
+
+    .step2-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-2 {
+      position: relative;
+      z-index: 1;
+      padding-top: 120px !important;
+      background: #232323;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .step3-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px 1fr;
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .portrait {
+      width: 360px;
+      height: 460px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e9e9ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait img {
+      max-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .side-text {
+      font-size: 16px;
+      color: #141414;
+    }
+
+    .services {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 320px;
+      box-shadow: 0 8px 24px rgba(8, 8, 20, 0.04);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: #111;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* Project cards */
+    .proj {
+      position: relative;
+      background: rgb(231, 231, 231);
+      border-radius: 14px;
+      overflow: hidden;
+      border: rgb(231, 231, 231);
+      cursor: pointer;
+    }
+
+    .proj-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .proj-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .proj-title {
+      margin: 0;
+      color: rgb(212 245 52);
+      font-size: 45px;
+      font-weight: lighter;
+      text-align: center;
+      font-family: "Josefin Sans", sans-serif;
+    }
+
+    .proj:hover {
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      transform: translateY(-4px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .proj:hover .proj-overlay {
+      opacity: 1;
+    }
+
+    .proj:hover .proj-image {
+      transform: scale(1.03);
+      transition: transform 0.3s ease;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #step-4 {
+      background: rgb(231 231 231);
+    }
+
+    .services.math-box {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 24px;
+      flex-wrap: nowrap;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      width: 100%;
+      max-width: 1600px;
+      overflow-x: auto;
+    }
+
+    .services.math-box .service-item {
+      width: 480px;
+      height: 400px;
+      background: rgb(231, 231, 231);
+      border-radius: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: none;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #111;
+    }
+
+    .services.math-box .icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgb(212 245 52);
+      overflow: hidden;
+    }
+
+    .services.math-box .icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .services.math-box h3 {
+      margin: 12px 0 6px;
+      font-size: 24px;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-optical-sizing: auto;
+    }
+
+    .services.math-box h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 52px;
+      height: 2px;
+      background: #111;
+    }
+
+    .services.math-box p {
+      margin-top: 18px;
+      color: #111;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+
+
+    .social-left a {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgb(231 231 231);
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.12);
+  transition: background 0.25s, transform 0.2s;
+}
+
+.social-left a:hover {
+  background: rgb(212, 245, 52);
+  transform: translateY(-2px);
+}
+
+.social-left i {
+  font-size: 18px;
+}
+
+
+    /* Hamburger button (hidden by default) */
+   .hamburger {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: none;
+  background: #111;
+  color: #fff;
+  display: none;          /* default hidden, scroll par show hoga */
+  align-items: center;
+  justify-content: center;
+  z-index: 150;           /* header se upar */
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .hamburger span::before {
+      position: absolute;
+      top: -6px;
+    }
+
+    .hamburger span::after {
+      position: absolute;
+      top: 6px;
+    }
+
+    .hamburger.show {
+      display: flex;
+    }
+
+/* Right side slide-in menu */
+.overlay-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 260px;                 /* kitna width chahiye, yahan control karo */
+  height: 100vh;
+  background: rgba(0,0,0,0.93);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(100%);  /* default: screen ke bahar */
+  transition: transform 0.3s ease;
+  z-index: 140;
+}
+
+/* Optional: thoda dark overlay background for rest of page */
+.overlay-nav::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Jab open ho, sidebar andar aaye */
+.overlay-nav.open {
+  transform: translateX(0);
+}
+
+/* Open hone par background dim ho jaye */
+.overlay-nav.open::before {
+  opacity: 1;
+}
+
+.overlay-nav__content {
+  position: relative;
+  z-index: 1;                    /* sidebar ke andar ke links upar rahe */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  padding: 24px;
+}
+
+.overlay-link {
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  color: #f5f5f5;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.overlay-link:hover {
+  color: rgb(212, 245, 52);
+}
+
+
+    @media (max-width:900px) {
+      .marquee { font-size: 28px; }
+      .step3-grid { grid-template-columns: 1fr 280px 1fr; }
+      .portrait { height: 320px; }
+      .hero h1 { font-size: 55px; }
+      .site-header {
+        height: 64px;
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="hamburger" aria-label="menu" title="menu">
+    <span></span>
+  </button>
+
+  
+  <!-- STEP 1 -->
+  <section class="hero" id="step-1">
+    <div class="video-wrap"></div>
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="glassyObj.3c74f580.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo" style="color:#0d0d0d;">Jjayeshhh</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#step-1">Work</a>
+        <a href="/about.html">About</a>
+         <a href="Jayesh Shukla25-11.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </nav>
+    </header>
+
+ 
+
+
+
+    <div class="center-box">
+      <h3>hi i'm jayesh</h3>
+      <h1>ui/ux designer & frontend developer</h1>
+    </div>
+    <div class="scroll-hint">Scroll down ▼</div>
+  </section>
+
+
+    <div class="social-left">
+  <a href="https://www.linkedin.com/in/jayesh-shukla-31b215227/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
+    <i class="fa fa-linkedin"></i>
+  </a>
+  <a href="https://github.com/Jay-gif-ui" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+    <i class="fa fa-github"></i>
+  </a>
+  <a href="mailto:shuklajayesh201@gmail.com" title="Mail" aria-label="Mail">
+    <i class="fa fa-envelope"></i>
+  </a>
+</div>
+
+
+
+
+ <div class="overlay-nav" id="overlayNav">
+  <nav class="overlay-nav__content">
+    <a href="#step-1" class="overlay-link">Work</a>
+    <a href="/about.html" class="overlay-link">About</a>
+     <a href="Jayesh Shukla25-11.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    <!-- <a href="/" class="overlay-link">Projects</a> -->
+  </nav>
+</div>
+  <!-- STEP 2 -->
+  <section id="step-2" class="step-2">
+    <div class="step2-text">
+      <h2 style="font-size:40px; line-height:1.3; margin-bottom:16px;">
+        hi — i'm jayesh shukla. I design interfaces and build front-end experiences that are usable & delightful.
+      </h2>
+      <p style="font-size:20px; line-height:1.6; color:#ccc; margin-bottom:24px;">
+        I focus on accessibility, interaction, and simple visual language. My goal is to create user experiences that
+        are intuitive, elegant, and enjoyable across web and mobile platforms.
+      </p>
+      <div class="about-cta">
+  <a href="/about.html" class="round-btn">
+    About <span class="arrow">→</span>
+  </a>
+</div>
+
+    </div>
+    <div class="scroll-hint">Scroll down ▼</div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step-3" class="section-light">
+    <div class="story" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:36px;">
+      <div class="marquee-wrap" aria-hidden>
+        <div class="marquee">UI/UX DESIGNER AND DEVELOPER — UI/UX DESIGNER AND DEVELOPER — </div>
+      </div>
+      <div class="step3-grid">
+        <div style="text-align:right;padding-right:12px">
+          <p class="side-text">Design systems, interaction design and usable frontend code. I build prototypes and
+            functional UI for web & mobile.</p>
+        </div>
+        <div class="portrait">
+          <img src="download (2).jpg" alt="Jayesh portrait" />
+        </div>
+        <div style="text-align:left;padding-left:12px">
+          <p class="side-text">Front-end dev: React, HTML, CSS. I enjoy turning ideas into interfaces &
+            micro-interactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step-4" class="section-light">
+    <div style="width:100%;max-width:1100px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <h2 style="font-weight:600;color:rgba(0,0,0,0.85);text-align:center;">
+        Building Meaningful Digital Products That Solve Real Problems
+      </h2>
+
+      <div class="services math-box">
+        <div class="service-item">
+          <div class="icon"><img src="layer.png" alt=""></div>
+          <h3>UI / UX Design</h3>
+          <p>Wireframes, prototypes, user flows, usability testing and design systems.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="icon"><img src="web-programming.png" alt=""></div>
+          <h3>Frontend Development</h3>
+          <p>HTML, CSS, JavaScript, React. Pixel-perfect, accessible and performant code.</p>
+        </div>
+
+        <div class="service-item">
+          <div class="icon"><img src="saas.png" alt=""></div>
+          <h3>SaaS & Product Design</h3>
+          <p>Dashboard design, onboarding flows, conversion-led UX and scalable components.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section id="step-5" class="section-light">
+  <div style="width:100%;max-width:1100px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:18px">
+    <h2 style="font-weight:600;color:rgba(0,0,0,0.65)">my projects</h2>
+
+    <div class="projects-grid">
+
+      <a href="project1.html" class="proj">
+        <img src="Black Clover proves yet again that Yuno is far ahead of Asta in techniques (4).png"
+             alt="Cinemitra" class="proj-image">
+        <div class="proj-overlay">
+          <h4 class="proj-title">Cinemitra</h4>
+        </div>
+      </a>
+
+      <a href="project2.html" class="proj">
+        <img src="Black Clover proves yet again that Yuno is far ahead of Asta in techniques (7).png"
+             alt="Chatmate" class="proj-image">
+        <div class="proj-overlay">
+          <h4 class="proj-title">Chatmate</h4>
+        </div>
+      </a>
+
+      <a href="Project3.html" class="proj">
+        <img src="Black Clover proves yet again that Yuno is far ahead of Asta in techniques (8).png"
+             alt="Foody" class="proj-image">
+        <div class="proj-overlay">
+          <h4 class="proj-title">PickupGo</h4>
+        </div>
+      </a>
+
+      <a href="Project4.html" class="proj">
+        <img src="Black Clover proves yet again that Yuno is far ahead of Asta in techniques (2).png"
+             alt="Project D" class="proj-image">
+        <div class="proj-overlay">
+          <h4 class="proj-title">Foody</h4>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- STEP 6 -->
+  <section id="step-6" class="section-light" style="flex-direction:column;">
+    <footer>
+      <h3 style="margin:0">Let’s build something nice.</h3>
+      <p style="margin:0;color:var(--muted)">Email: <a href="mailto:you@example.com">shuklajayesh201@gmail.com</a></p>
+    </footer>
+  </section>
+
+  <script>
+    // Step-2 animation + marquee
+    const step2 = document.querySelector('#step-2');
+    const step2Text = document.querySelector('.step2-text');
+    const marquee = document.querySelector('.marquee');
+
+    if (marquee) {
+      marquee.innerHTML += marquee.innerHTML;
+    }
+
+    let ticking = false;
+
+    function handleAnimations() {
+      const viewportHeight = window.innerHeight;
+
+      if (step2 && step2Text) {
+        const step2Top = step2.getBoundingClientRect().top;
+        const triggerPoint = viewportHeight * 0.85;
+        if (step2Top < triggerPoint) {
+          step2Text.classList.add('show');
+        } else {
+          step2Text.classList.remove('show');
+        }
+      }
+    }
+
+  const header = document.querySelector('.site-header');
+const hamburgerBtn = document.querySelector('.hamburger');
+const overlayNav = document.getElementById('overlayNav');
+
+// Scroll: header hide / burger show
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      handleAnimations();
+
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      if (scrollY > 80) {
+        header.classList.add('is-hidden');
+        hamburgerBtn.classList.add('show');
+      } else {
+        header.classList.remove('is-hidden');
+        hamburgerBtn.classList.remove('show');
+        overlayNav.classList.remove('open');   // upar aate hi menu close
+      }
+
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+// Hamburger click: overlay menu toggle
+hamburgerBtn.addEventListener('click', () => {
+  overlayNav.classList.toggle('open');
+});
+
+// Overlay links par click: menu close + smooth scroll
+document.querySelectorAll('.overlay-link').forEach(link => {
+  link.addEventListener('click', () => {
+    overlayNav.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
